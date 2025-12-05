@@ -1,0 +1,75 @@
+---
+// SSR: Calcular valores iniciales en el servidor
+const eventDate = new Date('2025-12-19T07:45:00-06:00').getTime();
+const now = new Date().getTime();
+const distance = eventDate - now;
+
+const initialDays = Math.max(0, Math.floor(distance / (1000 * 60 * 60 * 24)));
+const initialHours = Math.max(0, Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+const initialMinutes = Math.max(0, Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)));
+const initialSeconds = Math.max(0, Math.floor((distance % (1000 * 60)) / 1000));
+---
+
+<section class="bg-white/10 backdrop-blur-sm rounded-lg p-4 sm:p-6 lg:p-8 border border-white/20 mb-6 sm:mb-8 lg:mb-10">
+	<h3 class="text-xl sm:text-2xl lg:text-3xl font-bold text-white mb-4 sm:mb-6">⏰ Cuenta Regresiva</h3>
+	
+	<div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-3 lg:gap-6 mb-4">
+		<div class="bg-sky-500/30 rounded-lg p-2 sm:p-4 lg:p-6 backdrop-blur-sm hover:bg-sky-500/40 transition-all duration-300">
+			<div id="days" class="text-xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-0.5 sm:mb-1">{String(initialDays).padStart(2, '0')}</div>
+			<div class="text-sky-100 text-[10px] sm:text-sm lg:text-base font-semibold">Días</div>
+		</div>
+		<div class="bg-sky-500/30 rounded-lg p-2 sm:p-4 lg:p-6 backdrop-blur-sm hover:bg-sky-500/40 transition-all duration-300">
+			<div id="hours" class="text-xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-0.5 sm:mb-1">{String(initialHours).padStart(2, '0')}</div>
+			<div class="text-sky-100 text-[10px] sm:text-sm lg:text-base font-semibold">Horas</div>
+		</div>
+		<div class="bg-sky-500/30 rounded-lg p-2 sm:p-4 lg:p-6 backdrop-blur-sm hover:bg-sky-500/40 transition-all duration-300">
+			<div id="minutes" class="text-xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-0.5 sm:mb-1">{String(initialMinutes).padStart(2, '0')}</div>
+			<div class="text-sky-100 text-[10px] sm:text-sm lg:text-base font-semibold">Minutos</div>
+		</div>
+		<div class="bg-sky-500/30 rounded-lg p-2 sm:p-4 lg:p-6 backdrop-blur-sm hover:bg-sky-500/40 transition-all duration-300">
+			<div id="seconds" class="text-xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold text-white mb-0.5 sm:mb-1">{String(initialSeconds).padStart(2, '0')}</div>
+			<div class="text-sky-100 text-[10px] sm:text-sm lg:text-base font-semibold">Segundos</div>
+		</div>
+	</div>
+	
+	<p class="text-sky-100 text-xs sm:text-sm lg:text-base italic">¡Nos vemos el 19 de diciembre a las 7:45 AM!</p>
+</section>
+
+<script>
+	function updateCountdown() {
+		// Fecha del evento: 19 de diciembre 2025 a las 7:45 AM (hora Guatemala - America/Guatemala, UTC-6)
+		// Usar ISO con offset -06:00 para fijar el timestamp independientemente de la zona del servidor/cliente
+		const eventDate = new Date('2025-12-19T07:45:00-06:00').getTime();
+		const now = new Date().getTime();
+		const distance = eventDate - now;
+
+		// Cálculos de tiempo
+		const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+		const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+		const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+		const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+		// Actualizar el DOM
+		const daysEl = document.getElementById('days');
+		const hoursEl = document.getElementById('hours');
+		const minutesEl = document.getElementById('minutes');
+		const secondsEl = document.getElementById('seconds');
+
+		if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+		if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+		if (minutesEl) minutesEl.textContent = String(minutes).padStart(2, '0');
+		if (secondsEl) secondsEl.textContent = String(seconds).padStart(2, '0');
+
+		// Si el evento ya pasó
+		if (distance < 0) {
+			if (daysEl) daysEl.textContent = '00';
+			if (hoursEl) hoursEl.textContent = '00';
+			if (minutesEl) minutesEl.textContent = '00';
+			if (secondsEl) secondsEl.textContent = '00';
+		}
+	}
+
+	// Actualizar inmediatamente y luego cada segundo
+	updateCountdown();
+	setInterval(updateCountdown, 1000);
+</script>
