@@ -1,12 +1,31 @@
-# Astro Starter Kit: Basics
+# 🎉 Convención 2025 - "CONEXIÓN TOTAL"
 
-```sh
-npm create astro@latest -- --template basics
-```
+Sitio web oficial para la preinscripción de la Convención 2025 del Distrito del Pacífico.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 📋 Descripción
 
-## 🚀 Project Structure
+Aplicación web desarrollada con Astro para gestionar la inscripción y proporcionar información sobre la Convención "CONEXIÓN TOTAL" que se llevará a cabo los días 19 y 20 de diciembre de 2025 en el Colegio Evangélico Mixto Sinaí, El Pedregal 1.
+
+### ✨ Características
+
+- 🎯 Página de presentación con información completa del evento
+- ⏰ Cuenta regresiva en tiempo real con SSR
+- 📍 Ubicación con enlace a Google Maps
+- 💰 Información de costos y horarios
+- 🎒 Lista de artículos recomendados para los participantes
+- 📱 Diseño totalmente responsivo (mobile, tablet, laptop)
+- 🚀 Optimizado con Astro para máximo rendimiento
+- 🔗 Integración con Google Forms para inscripciones
+
+### 🎨 Tecnologías
+
+- **Astro** - Framework web moderno
+- **Tailwind CSS** - Estilos y diseño responsivo
+- **TypeScript** - Tipado estático
+
+## 🚀 Estructura del Proyecto
+
+La aplicación está organizada en componentes modulares por secciones
 
 Inside of your Astro project, you'll see the following folders and files:
 
@@ -41,6 +60,19 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
-## 👀 Want to learn more?
+## 📅 Información del Evento
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- **Fechas:** 19 y 20 de Diciembre, 2025
+- **Hora de inicio:** 7:45 AM (Hora de Guatemala, UTC-6)
+- **Lugar:** Colegio Evangélico Mixto Sinaí, El Pedregal 1
+- **Sociedad Hospedadora:** Mensajeros del Maestro
+- **Costo:** Q 60.00 (incluye hospedaje, alimentación y materiales)
+
+## 📧 Contacto
+
+Para preguntas o información adicional:
+- Email: jovenes@iglesiasinai.com
+
+## 📝 Licencia
+
+© 2025 Distrito del Pacífico. Todos los derechos reservados.
